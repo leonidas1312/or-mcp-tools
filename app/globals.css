@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Neumorphic Color Palette */
+  --neuro-bg: #e0e0e0;
+  --neuro-bg-light: #f0f0f0;
+  --neuro-bg-dark: #d0d0d0;
+  --neuro-text: #333333;
+  --neuro-text-light: #666666;
+  --neuro-text-muted: #999999;
+
+  /* Shadow System */
+  --neuro-shadow-light: -8px -8px 16px rgba(255, 255, 255, 0.8);
+  --neuro-shadow-dark: 8px 8px 16px rgba(0, 0, 0, 0.1);
+  --neuro-shadow-inset-light: inset 8px 8px 16px rgba(0, 0, 0, 0.1);
+  --neuro-shadow-inset-dark: inset -8px -8px 16px rgba(255, 255, 255, 0.8);
+
+  /* Interactive Shadow Variations */
+  --neuro-shadow-hover-light: -6px -6px 12px rgba(255, 255, 255, 0.9);
+  --neuro-shadow-hover-dark: 6px 6px 12px rgba(0, 0, 0, 0.15);
+  --neuro-shadow-active-light: inset 4px 4px 8px rgba(0, 0, 0, 0.15);
+  --neuro-shadow-active-dark: inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+}
+
+body {
+  background-color: var(--neuro-bg);
+  color: var(--neuro-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Neumorphic Base Components */
+.neuro-raised {
+  background: var(--neuro-bg);
+  box-shadow: var(--neuro-shadow-light), var(--neuro-shadow-dark);
+  border: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.neuro-raised:hover {
+  box-shadow: var(--neuro-shadow-hover-light), var(--neuro-shadow-hover-dark);
+}
+
+.neuro-pressed {
+  background: var(--neuro-bg);
+  box-shadow: var(--neuro-shadow-inset-light), var(--neuro-shadow-inset-dark);
+  border: none;
+}
+
+.neuro-button {
+  background: var(--neuro-bg);
+  box-shadow: var(--neuro-shadow-light), var(--neuro-shadow-dark);
+  border: none;
+  transition: all 0.25s ease-in-out;
+  cursor: pointer;
+}
+
+.neuro-button:hover {
+  box-shadow: var(--neuro-shadow-hover-light), var(--neuro-shadow-hover-dark);
+  transform: translateY(-1px);
+}
+
+.neuro-button:active {
+  box-shadow: var(--neuro-shadow-active-light), var(--neuro-shadow-active-dark);
+  transform: translateY(1px);
+}
+
+.neuro-card {
+  background: var(--neuro-bg);
+  box-shadow: var(--neuro-shadow-light), var(--neuro-shadow-dark);
+  border: none;
+  border-radius: 20px;
+}
+
+.neuro-card-selected {
+  background: var(--neuro-bg-light);
+  box-shadow: var(--neuro-shadow-inset-light), var(--neuro-shadow-inset-dark);
+  border: none;
+  border-radius: 20px;
+}
+
+.neuro-input {
+  background: var(--neuro-bg);
+  box-shadow: var(--neuro-shadow-inset-light), var(--neuro-shadow-inset-dark);
+  border: none;
+  border-radius: 12px;
+  color: var(--neuro-text);
+}
+
+.neuro-input:focus {
+  outline: none;
+  box-shadow: var(--neuro-shadow-inset-light), var(--neuro-shadow-inset-dark),
+              0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.code-block {
+  background: var(--neuro-bg-dark);
+  box-shadow: var(--neuro-shadow-inset-light), var(--neuro-shadow-inset-dark);
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.875rem;
+  overflow-x: auto;
+  color: var(--neuro-text);
+}
+
+.dark .code-block {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
